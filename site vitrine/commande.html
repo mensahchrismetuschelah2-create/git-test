@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commander - APPTI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header><a class="logo" href="acceuil.html">APPTI</a></header>
+
+  <main>
+    <h1>Passer commande</h1>
+    <p>Remplissez le formulaire pour envoyer votre commande sur WhatsApp.</p>
+
+    <form id="formulaire">
+      <label for="offre">Choisissez une offre</label>
+      <select id="offre" name="offre" required>
+        <option value="1">1 masque - 2 000 FCFA</option>
+        <option value="3">3 masques - 5 000 FCFA</option>
+      </select>
+
+      <label for="nom">Nom complet</label>
+      <input type="text" id="nom" name="nom" autocomplete="name" required>
+
+      <label for="tel">Téléphone</label>
+      <input type="tel" id="tel" name="tel" autocomplete="tel" required>
+
+      <label for="ville">Ville ou commune</label>
+      <input type="text" id="ville" name="ville" autocomplete="address-level2" required>
+
+      <label for="adresse">Quartier / point de repère</label>
+      <input type="text" id="adresse" name="adresse" autocomplete="street-address" required>
+
+      <button class="btn" type="submit">Envoyer ma commande sur WhatsApp</button>
+
+      <p id="secours" hidden>
+        Si WhatsApp ne s'ouvre pas,
+        <a id="lien" href="#" target="_blank" rel="noopener noreferrer"><b>touchez ici pour envoyer votre commande</b></a>.
+      </p>
+    </form>
+  </main>
+
+  <nav class="tabbar">
+    <a href="acceuil.html">🏠<small>Accueil</small></a>
+    <a href="acceuil.html#produit">🛍️<small>Produit</small></a>
+    <a class="wa" href="#formulaire" aria-label="Passer commande">💬</a>
+    <a href="emploi.html">📖<small>Emploi</small></a>
+    <a href="commande.html">🛒<small>Commander</small></a>
+  </nav>
+
+  <script src="sit.js"></script>
+</body>
+</html>
