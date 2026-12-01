@@ -13,12 +13,32 @@
   <main>
     <!-- Accueil -->
     <section class="hero">
-      <h1>Retrouvez des pieds doux et soignés.</h1>
-      <p>Le masque peeling APPTI aide à éliminer progressivement les peaux mortes.</p>
-      <a class="btn" href="commande.html">Commander maintenant</a>
-      <a href="commande.html">
-        <img src="./image produit/foot mask1.jpg" alt="Masque peeling APPTI" width="300">
-      </a>
+      <div class="hero-grille">
+        <div class="hero-texte">
+          <!-- aria-label : les lecteurs d'écran lisent la phrase une seule fois -->
+          <h1 aria-label="Retrouvez des pieds doux">Retrouvez des pieds
+            <span class="mot" aria-hidden="true"><span class="mot-texte">doux</span><span class="mot-trait"></span></span>
+          </h1>
+          <p>Le masque peeling APPTI aide à éliminer progressivement les peaux mortes.</p>
+          <a class="btn" href="commande.html">Commander maintenant</a>
+        </div>
+
+        <!-- Carte photo qui change avec le mot. Un clic passe à la suivante.
+             data-mot = le mot affiché dans le titre pour cette photo -->
+        <button type="button" class="telephone" id="telephone" aria-label="Voir la photo suivante">
+          <img class="actif" src="./image produit/foot mask2.jpg" alt="Masque peeling APPTI" data-mot="doux">
+          <img src="./image produit/CAILLOUX.webp" alt="Emballage du masque peeling APPTI" data-mot="soignés">
+          <img src="./image produit/illustration2.jpg" alt="Pieds après le masque peeling" data-mot="lisses">
+          <span class="progression"><i></i></span>
+        </button>
+      </div>
+
+      <!-- bandeau de réassurance -->
+      <ul class="bandeau">
+        <li>🚚 Livraison en Côte d’Ivoire</li>
+        <li>💬 Commande simple sur WhatsApp</li>
+        <li>✅ Paiement confirmé avec vous</li>
+      </ul>
     </section>
 
     <!-- id="produit" : c'est la cible du bouton "Produit" de la barre du bas -->
@@ -26,9 +46,9 @@
       <h2>Masque peeling APPTI</h2>
 
       <div class="gallery">
-        <img src="./image produit/foot mask2.jpg" alt="Masque peeling APPTI">
-        <img src="./image produit/foot mask 3.jpg" alt="Emballage du masque peeling APPTI">
-        <img src="./image produit/foot mask1.jpg" alt="Masque peeling APPTI">
+        <img src="./image produit/foot mask 3.jpg" alt="Masque peeling APPTI">
+        <img src="./image produit/OIP.webp" alt="Emballage du masque peeling APPTI">
+        <img src="./image produit/o.avif" alt="Masque peeling APPTI">
       </div>
 
       <div class="vid">
@@ -42,8 +62,92 @@
         <li>Aide à prendre soin des pieds secs et rugueux</li>
       </ul>
 
+      <!-- Offre mise en valeur + boutons qui présélectionnent l'offre -->
       <div class="offre"><span>1 masque</span> <b>2 000 FCFA</b></div>
-      <div class="offre"><span>3 masques (offre spéciale)</span> <b>5 000 FCFA</b></div>
+      <div class="offre offre-star">
+        <span>3 masques <em class="badge">Économisez 1 000 FCFA</em></span>
+        <b>5 000 FCFA</b>
+      </div>
+      <p class="actions">
+        <a class="btn" href="commande.html?offre=1">Commander 1 masque</a>
+        <a class="btn" href="commande.html?offre=3">Commander l’offre 3 masques</a>
+      </p>
+    </section>
+
+    <!-- Pourquoi choisir APPTI -->
+    <section>
+      <h2>Pourquoi choisir le masque peeling ?</h2>
+      <div class="pourquoi">
+        <div class="carte">
+            <h3>Soin simple</h3>
+            <p>Un soin à faire chez soi, facile à intégrer dans sa routine.</p>
+        </div>
+        <div class="carte">
+            <h3>Prix accessibles</h3>
+            <p>2 000 FCFA le masque, 5 000 FCFA les 3.</p>
+        </div>
+        <div class="carte">
+            <h3>Commande facile</h3>
+            <p>Vous échangez directement avec nous sur WhatsApp.</p>
+        </div>
+        <div class="carte">
+            <h3>Livraison</h3>
+            <p>En Côte d’Ivoire. Les modalités sont confirmées à la commande.</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="avis" >
+      <h2>Avis de nos clientes</h2>
+      <div class="avis">
+        <blockquote>
+            <p>« Texte réel du témoignage 1 »</p>
+            <footer>Prénom, ville</footer>
+        </blockquote>
+        <blockquote>
+            <p>« Texte réel du témoignage 2 »</p>
+            <footer>Prénom, ville</footer>
+        </blockquote>
+        <blockquote>
+            <p>« Texte réel du témoignage 3 »</p>
+            <footer>Prénom, ville</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    
+      <h2>Résultats de nos clientes</h2>
+      <div class="avant-apres">
+        <figure><img src="./image produit/illustration.jpg" alt="Pieds avant le masque" loading="lazy"><figcaption>Avant</figcaption></figure>
+        <figure><img src="./image produit/illustration2.jpg" alt="Pieds après le masque" loading="lazy"><figcaption>Après</figcaption></figure>
+      </div>
+      <p>Les résultats varient selon les personnes. Photos publiées avec l’accord des clientes.</p>
+    </section>
+
+    <!-- FAQ (balise details : aucun JavaScript nécessaire) -->
+    <section id="faq">
+      <h2>Questions fréquentes</h2>
+      <details>
+        <summary>Combien de temps garder le masque ?</summary>
+        <p>Respectez la durée indiquée sur l’emballage.</p>
+      </details>
+      <details>
+        <summary>Quand la peau commence-t-elle à peler ?</summary>
+        <p>Cela varie selon les personnes, souvent après quelques jours. Laissez la peau partir naturellement, sans l’arracher.</p>
+      </details>
+      <details>
+        <summary>Comment commander ?</summary>
+        <p>Remplissez le formulaire de commande : votre message s’ouvre sur WhatsApp, déjà écrit. Nous confirmons ensuite avec vous.</p>
+      </details>
+      <details>
+        <summary>Comment se passent la livraison et le paiement ?</summary>
+        <p>Les modalités et les frais de livraison sont confirmés avec vous sur WhatsApp au moment de la commande.</p>
+      </details>
+      <details>
+        <summary>Y a-t-il des précautions ?</summary>
+        <p>N’utilisez pas le masque sur une peau abîmée (plaie, irritation, coup de soleil). En cas de doute, demandez conseil à un professionnel de santé.</p>
+      </details>
     </section>
 
     <!-- Lien vers la page du mode d'emploi -->
@@ -63,5 +167,6 @@
     <a href="commande.html">🛒<small>Commander</small></a>
   </nav>
 
+  <script src="sit.js" defer></script>
 </body>
 </html>

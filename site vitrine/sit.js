@@ -1,46 +1,74 @@
-// 1. Réglages (à modifier si besoin)
-const NUMERO_WHATSAPP = "2250501984918";
-const OFFRES = {
-  "1": { nom: "1 masque", prix: "2 000 FCFA" },
-  "3": { nom: "3 masques", prix: "5 000 FCFA" }
-};
+// Animation du haut de page : le mot du titre et la photo changent ensemble.
+// Pour ajouter une diapositive : ajoute une balise <img data-mot="..."> dans la carte (acceuil.html).
 
-// 2. On retrouve le formulaire
-const formulaire = document.getElementById("formulaire");
+const DUREE = 3500; // temps d'affichage de chaque diapositive, en millisecondes
 
-// 3. Quand le client clique sur "Envoyer"
-formulaire.addEventListener("submit", function (event) {
-  event.preventDefault(); // la page ne se recharge pas
+const motTexte  = document.querySelector(".mot-texte");
+const trait     = document.querySelector(".mot-trait");
+const telephone = document.getElementById("telephone");
+const photos    = telephone.querySelectorAll("img");
+const barre     = telephone.querySelector(".progression i");
+const reduit    = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const offre = OFFRES[document.getElementById("offre").value];
-  const nom = document.getElementById("nom").value.trim();
-  const tel = document.getElementById("tel").value.trim();
-  const ville = document.getElementById("ville").value.trim();
-  const adresse = document.getElementById("adresse").value.trim();
+let index = 0;
+let minuteur;
 
-  if (!offre) {
-    alert("Veuillez choisir une offre.");
-    return;
-  }
+telephone.style.setProperty("--duree", DUREE + "ms");
 
-  if (!nom || !tel || !ville || !adresse) {
-    alert("Veuillez remplir tous les champs.");
-    return;
-  }
+// Relance une animation CSS depuis le début
+function relancer(element) {
+  element.style.animation = "none";
+  void element.offsetWidth;
+  element.style.animation = "";
+}
 
-  const message =
-    "Bonjour, je souhaite commander le masque peeling APPTI.\n\n" +
-    "Offre : " + offre.nom + " (" + offre.prix + ")\n" +
-    "Nom : " + nom + "\n" +
-    "Téléphone : " + tel + "\n" +
-    "Ville : " + ville + "\n" +
-    "Livraison : " + adresse;
+// Écrit le mot lettre par lettre (chaque lettre a sa propre animation)
+function ecrireMot(mot) {
+  motTexte.textContent = "";
+  [...mot].forEach(function (lettre, i) {
+    const span = document.createElement("span");
+    span.className = "lettre";
+    span.textContent = lettre;
+    span.style.setProperty("--i", i);
+    span.style.setProperty("--p", Math.round((i / Math.max(mot.length - 1, 1)) * 45));
+    motTexte.appendChild(span);
+  });
+  relancer(trait);
+}
 
-  const numero = NUMERO_WHATSAPP.replace(/\D/g, "");
-  const url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(message);
+// Affiche la diapositive numéro n
+function afficher(n) {
+  index = (n + photos.length) % photos.length;
+  photos.forEach(function (photo, i) {
+    photo.classList.toggle("actif", i === index);
+  });
+  ecrireMot(photos[index].dataset.mot);
+  relancer(barre);
+}
 
-  document.getElementById("lien").href = url;
-  document.getElementById("secours").hidden = false;
+function demarrer() {
+  clearInterval(minuteur);
+  minuteur = setInterval(function () { afficher(index + 1); }, DUREE);
+}
 
-  window.location.assign(url);
+// Un clic (ou un toucher) sur la carte passe à la suivante
+telephone.addEventListener("click", function () {
+  afficher(index + 1);
+  if (!reduit) demarrer();
 });
+
+// On met en pause quand l'onglet n'est pas visible
+document.addEventListener("visibilitychange", function () {
+  if (reduit) return;
+  if (document.hidden) {
+    clearInterval(minuteur);
+  } else {
+    afficher(index);
+    demarrer();
+  }
+});
+
+if (!reduit) {
+  afficher(0);
+  demarrer();
+}
