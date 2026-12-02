@@ -1,0 +1,25 @@
+.container >* {
+    display: block;
+max-width:  min(
+    700px,
+    (100% - 2rem)
+);
+margin-inline: auto;
+}
+.grey{
+    box-sizing: border-box;
+    padding: 2rem;
+}
+.balisage >* {
+    display: block;
+    max-width:  min(
+    700px,
+    (100% - 2rem)
+);
+margin-inline: auto;
+}
+ div img{
+    width:  500px;
+    left: auto;
+    max-width: 100%;
+}

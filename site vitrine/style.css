@@ -206,7 +206,7 @@ blockquote footer { margin-top: 8px; font-weight: bold; color: var(--violet); }
 .lettre {
   display: inline-block;
   color: var(--violet);
-  color: color-mix(in srgb, #5b3f94, #b565d9 calc(var(--p) * 1%)); /* dégradé lettre par lettre */
+  color: color-mix(in srgb,#5b3f94, #b565d9  #f2c230 calc(var(--p) * 1%)); /* dégradé lettre par lettre */
   animation: lettre-entree .6s cubic-bezier(.2, .8, .2, 1) both;
   animation-delay: calc(var(--i) * 45ms);
 }
