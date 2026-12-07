@@ -20,7 +20,7 @@
             <span class="mot" aria-hidden="true"><span class="mot-texte">doux</span><span class="mot-trait"></span></span>
           </h1>
           <p>Le masque peeling APPTI aide à éliminer progressivement les peaux mortes.</p>
-          <a class="btn" href="commande.html">Commander maintenant</a>
+          <a class="autre" href="commande.html">Commander maintenant</a>
         </div>
 
         <button type="button" class="telephone" id="telephone" aria-label="Voir la photo suivante">
@@ -43,11 +43,17 @@
     <section id="produit">
       <h2>Masque peeling APPTI</h2>
 
-      <div class="gallery">
-        <img src="./image produit/foot mask 3.jpg" alt="Masque peeling APPTI">
-        <img src="./image produit/OIP.webp" alt="Emballage du masque peeling APPTI">
-        <img src="./image produit/o.avif" alt="Masque peeling APPTI">
-      </div>
+     
+<div class="galerie-zone" id="galerie-zone">
+  <div class="gallery" tabindex="0" role="group" aria-roledescription="carrousel" aria-label="Photos du produit">
+    <img class="actif" src="./image produit/foot mask1.jpg" alt="Masque peeling APPTI">
+    <img src="./image produit/foot mask2.jpg" alt="Emballage du masque peeling APPTI">
+    <img src="./image produit/foot mask 3.jpg" alt="Pieds après le masque peeling">
+  </div>
+  <!-- Barre de progression et petits points : remplis par galerie.js -->
+  <div class="galerie-progression" aria-hidden="true"><i></i></div>
+  <div class="galerie-points"></div>
+</div>
 
       <div class="vid">
         <iframe src="https://www.youtube.com/embed/6Uj0bJEen8U?si=MKCKITVPTlsNTHx_" title="Vidéo de présentation du masque peeling APPTI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -68,59 +74,76 @@
       </div>
       <p class="actions">
         <a class="btn" href="commande.html?offre=1">Commander 1 masque</a>
-        <a class="btn" href="commande.html?offre=3">Commander l’offre 3 masques</a>
+        <a class="autre" href="commande.html?offre=3">Commander l’offre 3 masques</a>
       </p>
     </section>
 
   
     <section>
-      <h2>Pourquoi choisir le masque peeling ?</h2>
-      <div class="pourquoi">
-        <div class="carte">
-            <h3>Soin simple</h3>
-            <p>Un soin à faire chez soi, facile à intégrer dans sa routine.</p>
-        </div>
-        <div class="carte">
-            <h3>Prix accessibles</h3>
-            <p>2 000 FCFA le masque, 5 000 FCFA les 3.</p>
-        </div>
-        <div class="carte">
-            <h3>Commande facile</h3>
-            <p>Vous échangez directement avec nous sur WhatsApp.</p>
-        </div>
-        <div class="carte">
-            <h3>Livraison</h3>
-            <p>En Côte d’Ivoire. Les modalités sont confirmées à la commande.</p>
-        </div>
+   
+<section id="pourquoi">
+  <h2>Pourquoi choisir APPTI ?</h2>
+  <div class="pourquoi-zone" id="pourquoi-zone">
+    <div class="pourquoi">
+
+      <div class="carte">
+        <span class="carte-icone" aria-hidden="true">🌿</span>
+        <h3>Soin simple</h3>
+        <p>Un soin à faire chez soi, facile à intégrer dans sa routine.</p>
       </div>
+
+      <div class="carte">
+        <span class="carte-icone" aria-hidden="true">🏷️</span>
+        <h3>Prix accessibles</h3>
+        <p>2 000 FCFA le masque et profitez dès maintenant de l'offre spéciale 5 000 FCFA les 3. c'est pas cadeau ça?😃</p>
+      </div>
+
+      <div class="carte">
+        <span class="carte-icone" aria-hidden="true">💬</span>
+        <h3>Commande facile</h3>
+        <p>Vous échangez directement avec nous sur WhatsApp après votre commande</p>
+      </div>
+
+      <div class="carte">
+        <span class="carte-icone" aria-hidden="true">🚚</span>
+        <h3>Livraison</h3>
+        <p> livraison à domicile et règlement de la commande à la livraison</p>
+      </div>
+      
+    </div>
+   
+    <div class="carte-progression" aria-hidden="true">
+      <i></i>
+    </div>
+    
+  </div>
+</section>
     </section>
 
     
-    <section id="avis" >
+    <section id="avis">
       <h2>Avis de nos clientes</h2>
       <div class="avis">
         <blockquote>
-            <p>« Texte réel du témoignage 1 »</p>
+            <p>« témoignage 1 »</p>
             <footer>Prénom, ville</footer>
         </blockquote>
         <blockquote>
-            <p>« Texte réel du témoignage 2 »</p>
+            <p>«  témoignage 2 »</p>
             <footer>Prénom, ville</footer>
         </blockquote>
         <blockquote>
-            <p>« Texte réel du témoignage 3 »</p>
+            <p>« témoignage 3 »</p>
             <footer>Prénom, ville</footer>
         </blockquote>
       </div>
-    </section>
 
-    
+y    </section>
       <h2>Résultats de nos clientes</h2>
       <div class="avant-apres">
         <figure><img src="./image produit/illustration.jpg" alt="Pieds avant le masque" loading="lazy"><figcaption>Avant</figcaption></figure>
         <figure><img src="./image produit/illustration2.jpg" alt="Pieds après le masque" loading="lazy"><figcaption>Après</figcaption></figure>
       </div>
-      <p>Les résultats varient selon les personnes. Photos publiées avec l’accord des clientes.</p>
     </section>
 
 
@@ -157,7 +180,7 @@
 
 
   <nav class="tabbar">
-    <a href="acceuil.html">🏠<small>Accueil</small></a>
+    <a href="index.html">🏠<small>Accueil</small></a>
     <a href="#produit">🛍️<small>Produit</small></a>
     <a class="wa" href="commande.html#formulaire" aria-label="Passer commande">💬</a>
     <a href="emploi.html">📖<small>Emploi</small></a>
@@ -165,5 +188,7 @@
   </nav>
 
   <script src="sit.js" defer></script>
+  <script src="cartes.js" defer></script>
+  <script src="galerie.js" defer></script>
 </body>
 </html>

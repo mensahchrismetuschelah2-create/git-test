@@ -1,6 +1,4 @@
-// Animation du haut de page : le mot du titre et la photo changent ensemble.
-// Pour ajouter une diapositive : ajoute une balise <img data-mot="..."> dans la carte (acceuil.html).
-
+/*animation du début*/
 const DUREE = 3500; // temps d'affichage de chaque diapositive, en millisecondes
 
 const telephone = document.getElementById("telephone");
@@ -69,18 +67,16 @@ if (telephone) {
       afficher(0);
       demarrer();
     }
-  }
+  } 
 }
 
-
-// 1. Réglages (à modifier si besoin)
-const NUMERO_WHATSAPP = "2250142077279";
+/*redirection de la commande vers whatsApp*/
+const NUMERO_WHATSAPP = "2250709265748";
 const OFFRES = {
   "1": { nom: "1 masque", prix: "2 000 FCFA" },
   "3": { nom: "3 masques", prix: "5 000 FCFA" }
 };
 
-// 2. On retrouve le formulaire
 const formulaire = document.getElementById("formulaire");
 
 if (formulaire) {
@@ -111,7 +107,7 @@ if (formulaire) {
       }
 
       const message =
-        "Bonjour, je souhaite commander le masque peeling APPTI.\n\n" +
+        "Bonjour monsieur, je souhaite commander le masque peeling APPTI.\n\n" +
         "Offre : " + offre.nom + " (" + offre.prix + ")\n" +
         "Nom : " + nom + "\n" +
         "Téléphone : " + tel + "\n" +
