@@ -13,7 +13,7 @@
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Une seule photo : on laisse la galerie normale */
-  if (photos.length < 2) return;
+  if (photos.length < 2 || !barre || !pointsBloc) return;
 
   zone.classList.add("carrousel");
   zone.style.setProperty("--duree", DUREE + "ms");

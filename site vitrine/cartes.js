@@ -1,5 +1,5 @@
 
-/* Pour ajouter une carte : copie un bloc <div class="carte"> dans acceuil.html. */
+/* Pour ajouter une carte : copie un bloc <div class="carte"> dans index.html. */
 
 (function () {
   const DUREE = 1500; 
@@ -12,8 +12,7 @@
   const pointsBloc = zone.querySelector(".carte-points");
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
- 
-  if (reduit || cartes.length < 2) return;
+  if (reduit || cartes.length < 2 || !barre || !pointsBloc) return;
 
   zone.classList.add("carrousel");
   zone.style.setProperty("--duree", DUREE + "ms");

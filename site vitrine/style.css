@@ -62,7 +62,7 @@ img { max-width: 100%; border-radius: 20px; }
 .autre{
   display: inline-block; 
   background:  #f2c230;
-  color: rgb(255, 255, 255); 
+  color: var(--texte);
   padding: 14px 28px; 
   border: 0; 
   border-radius: 999px;
@@ -329,7 +329,7 @@ blockquote footer {
 .lettre {
   display: inline-block;
   color: var(--violet);
-  color: color-mix(in srgb,#5b3f94, #b565d9  #f2c230 calc(var(--p) * 1%)); 
+  color: color-mix(in srgb, #5b3f94, #b565d9 calc(var(--p) * 1%));
   animation: lettre-entree .6s cubic-bezier(.2, .8, .2, 1) both;
   animation-delay: calc(var(--i) * 45ms);
 }
