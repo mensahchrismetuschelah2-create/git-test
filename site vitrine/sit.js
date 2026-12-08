@@ -71,7 +71,7 @@ if (telephone) {
 }
 
 /*redirection de la commande vers whatsApp*/
-const NUMERO_WHATSAPP = "2250709265748";
+const NUMERO_WHATSAPP = "2250142077279";
 const OFFRES = {
   "1": { nom: "1 masque", prix: "2 000 FCFA" },
   "3": { nom: "3 masques", prix: "5 000 FCFA" }
