@@ -2,7 +2,7 @@
 /* Pour ajouter une carte : copie un bloc <div class="carte"> dans index.html. */
 
 (function () {
-  const DUREE = 1500; 
+  const DUREE = 3500; 
 
   const zone = document.getElementById("pourquoi-zone");
   if (!zone) return;

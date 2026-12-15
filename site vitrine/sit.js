@@ -60,7 +60,7 @@ if (telephone) {
       } else {
         afficher(index);
         demarrer();
-      }
+      } 
     });
 
     if (!reduit) {

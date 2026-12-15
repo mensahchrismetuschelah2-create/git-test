@@ -1,6 +1,6 @@
 
 (function () {
-  const DUREE = 1500;        
+  const DUREE = 3500;        
   const SEUIL_GLISSE = 40;   
 
   const zone = document.getElementById("galerie-zone");
