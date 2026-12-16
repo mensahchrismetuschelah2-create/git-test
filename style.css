@@ -168,6 +168,19 @@ a:hover{
     text-decoration-line: underline;
     text-decoration-style: wavy;
 }
+.btn, .autre {
+  transition: filter .2s ease, box-shadow .2s ease, transform .15s ease;
+}
+.btn:hover, .autre:hover, .btn:focus-visible, .autre:focus-visible {
+  animation-play-state: paused;
+  opacity: 1;
+  filter: brightness(1.06);
+  box-shadow: 0 8px 18px rgba(53, 39, 30, .18);
+}
+.btn:active, .autre:active {
+  animation: none;
+  transform: scale(.97);
+}
 
 
 /* Responsive là */
@@ -393,7 +406,26 @@ blockquote footer {
 }
 @media (prefers-reduced-motion: reduce) {
   .telephone { animation: none; }
-  .btn, .autre { animation: none; }
+  .btn, .autre { animation: none; transition: none; }
+  .btn:active, .autre:active { transform: none; }
+}
+.apparition {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity .6s ease var(--delai-apparition, 0ms),
+    transform .6s ease var(--delai-apparition, 0ms);
+}
+.apparition.visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .apparition {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 .telephone img {
   position: absolute; 

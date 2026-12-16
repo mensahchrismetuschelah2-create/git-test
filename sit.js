@@ -1,3 +1,26 @@
+(function () {
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduit || !("IntersectionObserver" in window)) return;
+
+  const elements = document.querySelectorAll(
+    "main > h1, main > p, main > section > *, main > .etape, main > .warn, #formulaire > *"
+  );
+  const observateur = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (entree) {
+      if (!entree.isIntersecting) return;
+      entree.target.classList.add("visible");
+      observateur.unobserve(entree.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+  elements.forEach(function (element, index) {
+    if (element.hidden || element.id === "secours") return;
+    element.classList.add("apparition");
+    element.style.setProperty("--delai-apparition", (index % 4) * 80 + "ms");
+    observateur.observe(element);
+  });
+})();
+
 /*animation du début*/
 const DUREE = 2400; // temps d'affichage de chaque diapositive, en millisecondes
 
